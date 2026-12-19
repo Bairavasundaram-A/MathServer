@@ -1,5 +1,5 @@
 # Ex.03 Design a Website for Server Side Processing
-## Date:
+## Date: 10.11.2026
 
 ## AIM:
 To create a web page to calculate Churn Rate using server-side scripts.
@@ -42,13 +42,80 @@ Render the result to the HTML template.
 Publish the website in Localhost.
 
 ## PROGRAM:
+```
+math.html
 
+<html>
+    <head>
+        <title>churn rate</title>
+    
+    </head>
+    <body>
+        
+        <h1 align="center">Churn Rate Calculator</h1>
+        <h2 align="center">bairavasundaram a(26018731)</h2>
+
+        <form method="POST">
+            {%csrf_token%}<br>
+
+            
+            <label>Lost customer:</label>
+            <input type="text" name="CustLost" value="{{lost}}" ><br><br>
+            <label>Initial customer:</label>
+            <input type="text" name="InitCust" value="{{init}}"><br><br>
+            <input type="submit" value="Calculate"><br><br>
+
+
+            <label>Churn Rate:</label>
+            <input type="text" name="ChurnRate" value="{{ChurnRate}}">
+
+
+
+
+
+        </form>
+    </body>
+</html> 
+
+views.py
+
+from django.shortcuts import render
+
+
+def calculate_rate(request):
+
+    lost=float(request.POST.get("CustLost",'0'))
+    init=float(request.POST.get("InitCust",'0'))
+
+    if request.method == 'POST':
+        if init != 0:
+            ChurnRate = (lost/init)*100
+        else:
+            ChurnRate = 0
+    else:
+        ChurnRate = 0
+
+    print(f"Lost Customer: {lost}numbers \n Initial Customer: {init}numbers \n Churn Rate: {ChurnRate}")
+    return render(request, "churnapp/math.html",{"init": init, "lost": lost, "ChurnRate": ChurnRate})
+
+
+urls.py
+
+from django.contrib import admin
+from django.urls import path
+from churnapp import views
+
+
+urlpatterns = [path('', views.calculate_rate, name='calculate_rate'),]
+
+
+
+```
 
 ## OUTPUT - SERVER SIDE:
-
-
+![alt text](<Screenshot 2026-12-19 165532.png>)
 ## OUTPUT - WEBPAGE:
-
+![alt text](<Screenshot 2026-12-19 165511.png>)
 
 ## RESULT:
 The the web page to calculate Churn Rate using server-side scripts is created successfully.
